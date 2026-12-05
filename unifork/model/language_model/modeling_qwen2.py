@@ -1670,7 +1670,7 @@ class Qwen2ForCausalLM(Qwen2PreTrainedModel):
                 image_start_index = torch.nonzero(torch.eq(label_zero, -1)).squeeze(1)
                 # breakpoint()
                 for start_idx in image_start_index:
-                    end_idx = start_idx + 256 + 1
+                    end_idx = start_idx + 576 + 1
                     image_label = label[start_idx+1:end_idx, :]
                     image_labels.append(image_label)
                     image_hidden_state = hidden_state[start_idx:end_idx-1, :]
